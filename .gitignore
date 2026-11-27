@@ -1,0 +1,12 @@
+node_modules
+.next
+.next-build
+out
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+
+# not published: copyrighted song (add a licensed track locally), third-party reference images, local tool config
+public/audio/*.mp3
+refs/
+.claude/

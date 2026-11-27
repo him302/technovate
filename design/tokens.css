@@ -1,0 +1,79 @@
+/* ============================================================
+   TECHNOVATE 8.0 — DESIGN TOKENS  (v3)
+   Single source of truth. Consumed by Tailwind v4 via @theme
+   and by canvas/three code via src/lib/palette.ts (keep in sync).
+   Colours sampled from refs 1-5 in /refs.
+   See docs/CREATIVE_DIRECTION.md §4.
+   ============================================================ */
+
+@theme {
+  /* ---------- SURFACE: the street ---------- */
+  --color-asphalt: #0b0b0d;
+  --color-tar: #15161a;
+  --color-concrete: #2a2b2e;
+  --color-concrete-lit: #5a5c61;
+  --color-dust: #9a9ca3;
+  --color-paper: #f4f2ec;
+  --color-white: #ffffff;
+
+  /* ---------- PAINT ---------- */
+  --color-acid: #b8f03d;
+  --color-acid-deep: #8fbf24;
+  --color-orchid: #d96fe0;
+  --color-orchid-pale: #e9a8ee;
+  --color-magenta: #c44fd4;
+  --color-violet: #5b3fe0;
+  --color-violet-deep: #4a2585;
+
+  /* ---------- WARM ---------- */
+  --color-brick: #d46a2a;
+  --color-hazard: #f2c230;
+
+  /* ---------- LIGHT: scene only ---------- */
+  --color-headlight: #ffc764;
+  --color-strobe: #4a9be8;
+  --color-siren: #ff2a3d;
+
+  /* ---------- TYPE ----------
+     next/font injects the --font-* source variables on <html>. */
+  --font-display: var(--font-archivo), "Archivo Black", "Anton", system-ui, sans-serif;
+  --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-marker: var(--font-marker-src), "Permanent Marker", cursive;
+  --font-piece: var(--font-piece-src), "Luckiest Guy", cursive;
+  --font-sfx: var(--font-sfx-src), "Bangers", cursive;
+
+  --tracking-display: -0.02em;
+  --leading-display: 0.85;
+  --tracking-label: 0.18em;
+
+  --text-2xs: clamp(0.688rem, 0.66rem + 0.14vw, 0.75rem);
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.85rem + 0.13vw, 1rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-lg: clamp(1.25rem, 1.14rem + 0.55vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.27rem + 1.14vw, 2rem);
+  --text-2xl: clamp(2rem, 1.55rem + 2.27vw, 3rem);
+  --text-3xl: clamp(2.75rem, 1.8rem + 4.77vw, 4.5rem);
+  --text-4xl: clamp(3.25rem, 1.4rem + 9.2vw, 7rem);
+  --text-tag: clamp(4.25rem, 1.1rem + 15vw, 11.25rem);
+
+  /* ---------- PHYSICAL ---------- */
+  --keyline-thin: 2px;
+  --keyline: 4px;
+  --keyline-thick: 7px;
+  --sticker-outline: 6px;
+
+  --shadow-sticker: 4px 4px 0 var(--color-asphalt);
+  --shadow-sticker-lg: 8px 8px 0 var(--color-asphalt);
+  --shadow-extrude: 6px 6px 0 var(--color-violet-deep);
+
+  --glow-acid: 0 0 12px rgba(184, 240, 61, 0.55), 0 0 40px rgba(184, 240, 61, 0.22);
+  --glow-orchid: 0 0 12px rgba(217, 111, 224, 0.55), 0 0 40px rgba(217, 111, 224, 0.22);
+  --glow-violet: 0 0 14px rgba(91, 63, 224, 0.6), 0 0 48px rgba(91, 63, 224, 0.25);
+
+  /* ---------- MOTION ---------- */
+  --ease-camera: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spray: cubic-bezier(0.45, 0, 0.1, 1);
+}
