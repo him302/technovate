@@ -9,7 +9,6 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { AnimatePresence, motion } from "framer-motion";
 import { useExperience } from "@/store/experience";
-import { writeSkip } from "@/lib/env";
 import { Smoke2D } from "./Smoke2D";
 
 export function Overlay() {
@@ -26,7 +25,6 @@ export function Overlay() {
     if (!intro) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        writeSkip(true);
         skip();
       }
     };
@@ -187,7 +185,6 @@ export function Overlay() {
             animate={{ opacity: 1, y: 0, transition: { delay: 0.4 } }}
             exit={{ opacity: 0, y: 20 }}
             onClick={() => {
-              writeSkip(true);
               skip();
             }}
             className="type-label sticker-edge fixed right-4 top-[calc(7svh+12px)] z-[70] bg-acid px-3 py-2 text-asphalt hover:-rotate-3 sm:bottom-[calc(7svh+18px)] sm:right-5 sm:top-auto sm:px-4 sm:py-2.5"

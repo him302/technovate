@@ -10,7 +10,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { gsap } from "gsap";
 import { useExperience } from "@/store/experience";
-import { detectTier, prefersReducedMotion, readSkip, writeSkip } from "@/lib/env";
+import { detectTier, prefersReducedMotion, writeSkip } from "@/lib/env";
 import { ensureFonts } from "@/lib/graffiti/painter";
 import { fonts } from "@/lib/graffiti/compositions";
 import { loadStage } from "@/cinematic/loadStage";
@@ -46,14 +46,16 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
     if (process.env.NODE_ENV !== "production") (window as unknown as { __tv8: typeof useExperience }).__tv8 = useExperience;
     const reduced = prefersReducedMotion();
     const tier = detectTier();
-    const remembered = readSkip();
+    // the film plays first on every visit: a skip is never remembered, and any skip saved by an
+    // older version of the site is cleared so returning visitors see the film again
+    writeSkip(false);
     const st = useExperience.getState();
     st.setEnv({ tier, reducedMotion: reduced });
     const use3d = tier !== "low" && !reduced;
     // re-decide on every visit; only a genuine WebGL failure keeps the session on 2D
     st.setMode(use3d && !st.glFailed ? "3d" : "2d");
     st.setSceneReady(false); // a fresh canvas mounts on every visit to /
-    quickExit.current = reduced || remembered;
+    quickExit.current = reduced;
     if (quickExit.current) minDur.current = 900;
     // back on / within the session: no loader, straight to the landing
     if (booted) st.setPhase("site");
@@ -154,7 +156,6 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const onLoaderSkip = useCallback(() => {
-    writeSkip(true);
     quickExit.current = true;
     target.current = 1;
     shown.current = 1;
