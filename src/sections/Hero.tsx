@@ -34,16 +34,18 @@ export function Hero() {
   }, []);
 
   const live = phase === "site";
+  const poster = useExperience((s) => s.poster);
+  const showPoster = poster || live;
   // once the poster has faded in over the 3D landing, stop rendering the 3D scene behind it
   const [covered, setCovered] = useState(false);
   useEffect(() => {
-    if (!live) {
+    if (!showPoster) {
       setCovered(false);
       return;
     }
-    const id = window.setTimeout(() => setCovered(true), 1400);
+    const id = window.setTimeout(() => setCovered(true), 1200);
     return () => window.clearTimeout(id);
-  }, [live]);
+  }, [showPoster]);
 
   return (
     <section ref={section} id="home" className="relative h-[100svh] min-h-[520px] overflow-hidden bg-asphalt" aria-label="Technovate 8.0">
@@ -62,7 +64,8 @@ export function Hero() {
       )}
 
       {/* after the film: the illustrated poster — a boy on an old car spraying TECHNOVATE 8.0 */}
-      <PosterScene show={live} />
+      {/* film end: fades in over the smoke; skip / returning: straight up */}
+      <PosterScene show={showPoster} instant={live} />
 
       {/* vignette + fade into the next section */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,transparent_55%,rgba(0,0,0,0.55))]" />

@@ -519,6 +519,7 @@ function Film({ tier, onReady, fogRef }: { tier: Tier; onReady: () => void; fogR
   /** Scene 2 state: full street, both boys, the bike parked. */
   const toScene2 = (paintDone: boolean) => {
     common();
+    useExperience.getState().setPoster(false);
     if (paintDone) piece.current?.complete();
     fog.d = 0.021;
     applyFog();
@@ -534,6 +535,9 @@ function Film({ tier, onReady, fogRef }: { tier: Tier; onReady: () => void; fogR
 
   /** The landing: the reveal set, the Bullet parked before the mural, both boys on it. */
   const toLanding = (kill = true) => {
+    // the home page is the illustrated poster: it takes over the moment the smoke fills the
+    // lens (or straight away on a skip), so the 3D reveal set is never seen
+    useExperience.getState().setPoster(true);
     if (kill) killAll();
     common();
     piece.current?.complete();
@@ -1166,7 +1170,8 @@ function Film({ tier, onReady, fogRef }: { tier: Tier; onReady: () => void; fogR
       [],
       25.05,
     );
-    tl.fromTo(veilState, { dissolve: 0 }, { dissolve: 1, duration: 3.0, ease: "power1.inOut", immediateRender: false, onUpdate: applyVeil }, 25.2);
+    // the smoke stays closed until the poster (the home page) has faded in over it
+    tl.fromTo(veilState, { dissolve: 0 }, { dissolve: 1, duration: 3.0, ease: "power1.inOut", immediateRender: false, onUpdate: applyVeil }, 26.6);
     cam(tl, 25.2, [o.x, o.y + 7.2, o.z + 46], [o.x, o.y + MURAL.cy - 0.6, o.z], 4.8, "power2.out");
     tl.call(() => useExperience.getState().setPhase("site"), [], 26.6);
     tl.call(

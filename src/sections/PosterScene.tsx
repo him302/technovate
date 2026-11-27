@@ -36,7 +36,8 @@ function nozzlePoint() {
   return { x: sx + dx * Math.cos(a) - dy * Math.sin(a), y: sy + dx * Math.sin(a) + dy * Math.cos(a) };
 }
 
-export function PosterScene({ show }: { show: boolean }) {
+/** `instant`: appear with no fade (a skip, where no smoke covers the change) */
+export function PosterScene({ show, instant = false }: { show: boolean; instant?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const art = useRef<HTMLCanvasElement>(null);
   const fx = useRef<HTMLCanvasElement>(null);
@@ -124,7 +125,7 @@ export function PosterScene({ show }: { show: boolean }) {
   return (
     <div
       ref={root}
-      className="pointer-events-none absolute inset-0 transition-opacity duration-1000"
+      className={`pointer-events-none absolute inset-0 ${instant ? "" : "transition-opacity duration-700"}`}
       style={{ opacity: show ? 1 : 0, visibility: show ? "visible" : "hidden" }}
       aria-hidden="true"
     >

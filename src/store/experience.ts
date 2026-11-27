@@ -35,6 +35,8 @@ interface ExperienceState {
   skipToken: number; // increment to skip the intro
   /** scene 2 is looping and waiting for the visitor to scroll */
   awaitScroll: boolean;
+  /** the illustrated home-page poster is up (set when the film's smoke fills the lens) */
+  poster: boolean;
   advanceToken: number;
 
   setPhase: (p: Phase) => void;
@@ -51,6 +53,7 @@ interface ExperienceState {
   replay: () => void;
   skip: () => void;
   setAwaitScroll: (v: boolean) => void;
+  setPoster: (v: boolean) => void;
   advance: () => void;
 }
 
@@ -73,6 +76,7 @@ export const useExperience = create<ExperienceState>((set) => ({
   replayToken: 0,
   skipToken: 0,
   awaitScroll: false,
+  poster: false,
   advanceToken: 0,
 
   setPhase: (phase) => set({ phase }),
@@ -89,5 +93,6 @@ export const useExperience = create<ExperienceState>((set) => ({
   replay: () => set((s) => ({ replayToken: s.replayToken + 1, phase: "intro" })),
   skip: () => set((s) => ({ skipToken: s.skipToken + 1, awaitScroll: false })),
   setAwaitScroll: (awaitScroll) => set({ awaitScroll }),
+  setPoster: (poster) => set({ poster }),
   advance: () => set((s) => (s.awaitScroll ? { advanceToken: s.advanceToken + 1, awaitScroll: false } : {})),
 }));
