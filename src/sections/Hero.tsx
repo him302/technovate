@@ -6,6 +6,7 @@ import { useExperience } from "@/store/experience";
 import { loadStage } from "@/cinematic/loadStage";
 import { site } from "@/data/site";
 import { HeroPoster } from "./HeroPoster";
+import { PosterScene } from "./PosterScene";
 import { RegisterButton } from "@/components/ui/RegisterButton";
 import { TagButton } from "@/components/ui/TagButton";
 
@@ -33,6 +34,16 @@ export function Hero() {
   }, []);
 
   const live = phase === "site";
+  // once the poster has faded in over the 3D landing, stop rendering the 3D scene behind it
+  const [covered, setCovered] = useState(false);
+  useEffect(() => {
+    if (!live) {
+      setCovered(false);
+      return;
+    }
+    const id = window.setTimeout(() => setCovered(true), 1400);
+    return () => window.clearTimeout(id);
+  }, [live]);
 
   return (
     <section ref={section} id="home" className="relative h-[100svh] min-h-[520px] overflow-hidden bg-asphalt" aria-label="Technovate 8.0">
@@ -45,10 +56,13 @@ export function Hero() {
       {mode === "3d" && fontsReady && (
         <div className="absolute inset-0 transition-opacity duration-700" style={{ opacity: sceneReady ? 1 : 0 }}>
           <Suspense fallback={null}>
-            <Stage tier={tier} active={visible} />
+            <Stage tier={tier} active={visible && !covered} />
           </Suspense>
         </div>
       )}
+
+      {/* after the film: the illustrated poster — a boy on an old car spraying TECHNOVATE 8.0 */}
+      <PosterScene show={live} />
 
       {/* vignette + fade into the next section */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,transparent_55%,rgba(0,0,0,0.55))]" />
@@ -64,11 +78,6 @@ export function Hero() {
             exit={{ opacity: 0 }}
           >
             {/* corner micro-caps — ref 1 */}
-            <div className="type-label absolute left-4 top-[84px] text-dust sm:left-8">
-              <span className="text-paper">Annual technical fest</span>
-              <br />
-              Edition 0{site.editionNumber}
-            </div>
             <div className="type-label absolute right-4 top-[84px] hidden text-right text-dust sm:right-8 sm:block">
               <span className="text-paper">{site.institute.city}</span>
               <br />

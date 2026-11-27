@@ -40,6 +40,8 @@ export interface PieceOptions {
   stickerColor?: string;
   /** extra letter weight as a fraction of size: fattens every glyph (face, extrude, keyline) */
   weight?: number;
+  /** keyline thickness multiplier (1 = default); thicker lines keep touching letters readable */
+  keyScale?: number;
 }
 
 export interface PieceBox {
@@ -130,6 +132,7 @@ function withDefaults(o: PieceOptions): Required<Omit<PieceOptions, "palette">> 
     keyline: o.keyline ?? C.asphalt,
     stickerColor: o.stickerColor ?? C.white,
     weight: o.weight ?? 0,
+    keyScale: o.keyScale ?? 1,
   };
 }
 
@@ -257,7 +260,7 @@ export function paintPiece(ctx: Ctx, opts: PieceOptions): PieceBox {
   const ex = E * 0.55;
   const ey = E * 0.85;
   const Wt = s * o.weight; // extra glyph weight (stroke width)
-  const K = Math.max(3, s * 0.05) + Wt / 2; // keyline thickness, outside the fattened glyph
+  const K = Math.max(3, s * 0.05 * o.keyScale) + Wt / 2; // keyline thickness, outside the fattened glyph
   const S = Math.max(4, s * 0.06); // sticker outline thickness
 
   ctx.save();

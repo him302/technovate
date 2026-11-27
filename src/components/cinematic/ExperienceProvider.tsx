@@ -65,7 +65,7 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
     (async () => {
       const f = fonts();
-      await ensureFonts([f.piece, f.display, f.sfx, f.wild]);
+      await ensureFonts([f.piece, f.display, f.sfx, f.wild, f.marker]);
       if (cancelled) return;
       loadLog("fonts");
       target.current = Math.max(target.current, 0.35);

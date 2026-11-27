@@ -22,6 +22,7 @@ export function fonts() {
     display: resolveFamily("--font-archivo", "'Archivo Black'"),
     sfx: resolveFamily("--font-sfx-src", "'Bangers'"),
     wild: resolveFamily("--font-wild-src", "'Sedgwick Ave Display'"),
+    marker: resolveFamily("--font-marker-src", "'Permanent Marker'"),
   };
 }
 
